@@ -6,63 +6,92 @@ interface HeroProps {
 
 export default function Hero({ onStartJourney }: HeroProps) {
   return (
-    <div className="bg-[#f5f3f0] min-h-[80vh] flex items-center justify-center px-6">
+    <div className="bg-[#faf8f6] min-h-screen flex items-center justify-center px-6 py-20">
       <div className="max-w-6xl w-full">
-        <div className="bg-white rounded-2xl shadow-lg p-12 md:p-16">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+        <div className="bg-white rounded-lg p-12 md:p-16 relative overflow-hidden">
+          {/* Background watercolor effect */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#d4a574] opacity-10 rounded-full blur-3xl -mr-48 -mt-48"></div>
+          
+          <div className="flex flex-col md:flex-row items-start justify-between gap-12 relative z-10">
             <div className="flex-1">
-              <div className="text-sm tracking-widest text-gray-600 mb-6">BESPOKE WHISKY</div>
-              <h1 className="text-4xl md:text-5xl font-serif mb-6 text-gray-900 leading-tight">
+              <div className="text-xs tracking-[0.2em] uppercase text-gray-500 mb-6 font-sans">BESPOKE WHISKY</div>
+              <h1 className="text-5xl md:text-6xl font-sans font-bold mb-6 text-gray-900 leading-tight">
                 Discover Your Perfect Pour
               </h1>
-              <p className="text-lg text-gray-600 mb-12">
+              <p className="text-lg text-gray-600 mb-12 font-sans">
                 A guided journey to a whisky crafted around your personal taste.
               </p>
 
-              <div className="space-y-8 mb-12">
+              <div className="space-y-10 mb-12">
                 <div>
-                  <div className="text-3xl font-serif text-gray-400 mb-2">01.</div>
-                  <h3 className="text-xl font-semibold mb-2">Choose Your Strength</h3>
-                  <p className="text-gray-600">Elegant • Rich • Intense</p>
+                  <div className="text-4xl font-sans text-[#d4a574] mb-3 font-light">01.</div>
+                  <h3 className="text-xl font-sans font-semibold mb-2 text-gray-900">Choose Your Strength:</h3>
+                  <p className="text-gray-500 font-sans">Elegant • Rich • Intense</p>
                 </div>
 
                 <div>
-                  <div className="text-3xl font-serif text-gray-400 mb-2">02.</div>
-                  <h3 className="text-xl font-semibold mb-2">Flavour Analysis</h3>
-                  <p className="text-gray-600">Uncover the flavours that shape your unique taste profile.</p>
+                  <div className="text-4xl font-sans text-[#d4a574] mb-3 font-light">02.</div>
+                  <h3 className="text-xl font-sans font-semibold mb-2 text-gray-900">Flavour Analysis</h3>
+                  <p className="text-gray-500 font-sans">Uncover the flavours that shape your unique taste profile.</p>
                 </div>
 
                 <div>
-                  <div className="text-3xl font-serif text-gray-400 mb-2">03.</div>
-                  <h3 className="text-xl font-semibold mb-2">Whisky Recommendation</h3>
-                  <p className="text-gray-600">Pinpoint the whisky that captures your personal flavour profile.</p>
+                  <div className="text-4xl font-sans text-[#d4a574] mb-3 font-light">03.</div>
+                  <h3 className="text-xl font-sans font-semibold mb-2 text-gray-900">Whisky Recommendation</h3>
+                  <p className="text-gray-500 font-sans">Pinpoint the whisky that captures your personal flavour profile.</p>
                 </div>
               </div>
 
               <button
                 onClick={onStartJourney}
-                className="bg-[#a67c52] hover:bg-[#8b6644] text-white px-8 py-4 rounded-lg flex items-center space-x-2 text-lg font-medium transition-colors"
+                className="bg-[#8b6644] hover:bg-[#7a5638] text-white px-8 py-4 rounded-lg flex items-center space-x-2 text-base font-medium transition-colors font-sans"
               >
                 <span>Start Your Flavour Journey</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex-1 flex justify-center">
-              <svg viewBox="0 0 300 400" className="w-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="150" cy="100" r="35" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <circle cx="120" cy="140" r="30" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <circle cx="180" cy="140" r="30" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <circle cx="100" cy="180" r="28" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <circle cx="150" cy="180" r="28" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <circle cx="200" cy="180" r="28" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <circle cx="130" cy="220" r="26" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <circle cx="170" cy="220" r="26" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <circle cx="150" cy="260" r="40" stroke="#d4a574" strokeWidth="2" fill="none"/>
-                <line x1="150" y1="40" x2="150" y2="20" stroke="#d4a574" strokeWidth="2"/>
-                <circle cx="150" cy="10" r="8" fill="#f5dac4"/>
-                <ellipse cx="80" cy="320" rx="50" ry="20" fill="#f5dac4" opacity="0.3"/>
-                <ellipse cx="220" cy="300" rx="60" ry="25" fill="#f5dac4" opacity="0.3"/>
+            <div className="flex-1 flex justify-end items-center relative">
+              {/* Grapes illustration */}
+              <svg viewBox="0 0 400 500" className="w-full max-w-md h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* Main stem */}
+                <path d="M200 50 L200 100" stroke="#2c2c2c" strokeWidth="3" strokeLinecap="round"/>
+                <path d="M200 100 Q180 120 160 140" stroke="#2c2c2c" strokeWidth="2" strokeLinecap="round" fill="none"/>
+                <path d="M200 100 Q220 120 240 140" stroke="#2c2c2c" strokeWidth="2" strokeLinecap="round" fill="none"/>
+                
+                {/* Top cluster */}
+                <circle cx="180" cy="150" r="18" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="200" cy="140" r="20" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="220" cy="150" r="18" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                
+                {/* Middle cluster */}
+                <circle cx="160" cy="180" r="16" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="180" cy="175" r="18" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="200" cy="170" r="20" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="220" cy="175" r="18" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="240" cy="180" r="16" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                
+                {/* Lower cluster */}
+                <circle cx="150" cy="210" r="15" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="170" cy="205" r="17" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="190" cy="200" r="19" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="210" cy="205" r="17" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="230" cy="210" r="15" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="250" cy="215" r="14" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                
+                {/* Bottom cluster */}
+                <circle cx="160" cy="240" r="14" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="180" cy="235" r="16" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="200" cy="230" r="18" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="220" cy="235" r="16" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                <circle cx="240" cy="240" r="14" stroke="#2c2c2c" strokeWidth="2" fill="none"/>
+                
+                {/* Connecting stems */}
+                <path d="M190 165 Q185 175 180 185" stroke="#2c2c2c" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                <path d="M210 165 Q215 175 220 185" stroke="#2c2c2c" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                <path d="M180 195 Q175 205 170 215" stroke="#2c2c2c" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                <path d="M200 190 Q195 200 190 210" stroke="#2c2c2c" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+                <path d="M220 195 Q225 205 230 215" stroke="#2c2c2c" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
               </svg>
             </div>
           </div>

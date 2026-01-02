@@ -40,7 +40,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f3f0]">
+    <div className="min-h-screen bg-white">
       {currentStep !== 'hero' && <Header currentStep={currentStep} />}
 
       {currentStep === 'hero' && (
